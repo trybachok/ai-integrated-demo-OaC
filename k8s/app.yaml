@@ -14,8 +14,11 @@ spec:
     spec:
       containers:
         - name: sentiment-api
-          image: ai-integrated-demo-oac:metrics
+          image: ai-integrated-demo-oac:qwen
           imagePullPolicy: Never
+          env:
+            - name: SPRING_AI_OLLAMA_BASE_URL
+              value: http://ollama:11434
           ports:
             - name: http
               containerPort: 8080

@@ -1,6 +1,12 @@
 spring:
   application:
     name: ai-integrated-demo-OaC
+  ai:
+    ollama:
+      chat:
+        options:
+          model: qwen2.5:0.5b
+          temperature: 0
 
 management:
   endpoints:
