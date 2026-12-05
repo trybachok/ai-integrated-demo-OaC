@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: sentiment-api
-          image: ai-integrated-demo-oac:local
+          image: ai-integrated-demo-oac:metrics
           imagePullPolicy: Never
           ports:
             - name: http
