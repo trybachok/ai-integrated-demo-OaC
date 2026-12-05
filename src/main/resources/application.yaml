@@ -1,3 +1,9 @@
 spring:
   application:
     name: ai-integrated-demo-OaC
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
