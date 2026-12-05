@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: sentiment-api
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: sentiment-api
@@ -45,10 +45,46 @@ kind: Service
 metadata:
   name: sentiment-api
 spec:
-  type: ClusterIP
+  type: LoadBalancer
   selector:
     app: sentiment-api
   ports:
     - name: http
-      port: 8080
+      port: 18080
       targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sentiment-api
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: sentiment-api
+                port:
+                  name: http
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: sentiment-api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: sentiment-api
+  minReplicas: 3
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
